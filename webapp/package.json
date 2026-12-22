@@ -3,17 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "node scripts/migrate.mjs && opennextjs-cloudflare build",
-    "build:next": "next build",
-    "start": "next start",
-    "lint": "eslint",
-    "test": "vitest run",
-    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
-    "deploy": "npm run db:deploy && opennextjs-cloudflare build && opennextjs-cloudflare deploy",
-    "db:status": "prisma migrate status",
-    "db:deploy": "prisma migrate deploy",
-    "db:new": "node scripts/new-migration.mjs"
+    "build": "echo 'REJNOX static web: nothing to build'",
+    "deploy": "npx wrangler deploy",
+    "preview": "npx wrangler dev"
   },
   "dependencies": {
     "@google/genai": "2.31.0",

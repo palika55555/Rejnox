@@ -1,17 +1,11 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
+  // REJNOX digitálny web (rejnox.sk) — statický web, žiadny Next/OpenNext worker.
   // Názov musí sedieť s názvom projektu v Cloudflare (Workers & Pages).
   "name": "rejnox",
-  "main": ".open-next/worker.js",
   "compatibility_date": "2025-12-01",
-  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
-  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
-  // Tajné hodnoty (DATABASE_URL) sú Secrets v dashboarde, nikdy nie tu.
-  // Pri nasadení sa nesmú zmazať.
+  "assets": { "directory": "./public" },
+  // Tajné hodnoty v dashboarde sa pri nasadení nesmú zmazať.
   "keep_vars": true,
-  "observability": { "enabled": true },
-  // AI pomocník je zámerne VYPNUTÝ (aby sa nič nezaplatilo omylom). Zapne sa pridaním väzby
-  // "ai": { "binding": "AI" } (Cloudflare Workers AI) alebo kľúča platného API; vždy len pre predplatiteľov.
-  // Blízko databázy (Supabase eu-west-1).
-  "placement": { "region": "aws:eu-west-1" }
+  "observability": { "enabled": true }
 }
