@@ -785,6 +785,13 @@ input:focus,select:focus,textarea:focus{
 input.invalid{border-color:#d92d20;box-shadow:0 0 0 4px rgba(217,45,32,.12)}
 .error-msg{display:none;color:#b42318;font-size:.88rem;font-weight:700}
 .error-msg.show{display:block}
+.form-error{
+  background:#fdecea;border:1.5px solid #f3b8b2;border-radius:14px;
+  color:#8a1f16;font-size:.97rem;font-weight:700;line-height:1.6;
+  padding:16px 18px;margin:-8px 0 24px;
+}
+.form-error[hidden]{display:none}
+.form-error a{color:#8a1f16;font-weight:800;word-break:break-all}
 form .btn{width:100%;margin-top:28px}
 .confirm{
   display:none;border:1px solid var(--line);background:var(--white);border-radius:26px;
@@ -2038,9 +2045,10 @@ footer{
       </div>
 
       <div class="reveal d1">
-        <form id="interest-form" action="https://formsubmit.co/support@rejnox.sk" method="POST" novalidate>
+        <form id="interest-form" action="/api/dopyt" method="POST" novalidate>
           <h3>Formulár predbežného záujmu</h3>
           <p class="sub">Stačí pár údajov. Polia označené <span style="color:var(--orange-dark);font-weight:800">*</span> sú povinné.</p>
+          <p class="form-error" id="form-error" role="alert" hidden>Dopyt sa nepodarilo odoslať. Skúste to prosím znova, alebo nám napíšte na <a href="mailto:support@rejnox.sk">support@rejnox.sk</a>.</p>
           <div class="fields">
             <div class="field">
               <label for="f-meno">Vaše meno <span class="req">*</span></label>
@@ -2121,11 +2129,6 @@ footer{
           <input type="hidden" name="Pilotná cena" id="h-pilot" value="Nie">
           <input type="hidden" name="Odhad z kalkulačky" id="h-odhad" value="">
           <input type="hidden" name="Zhrnutie dopytu" id="h-zhrnutie" value="">
-          <input type="hidden" name="_subject" value="Nový dopyt z rejnox.sk">
-          <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_captcha" value="false">
-          <input type="hidden" name="_next" value="https://rejnox.sk/?odoslane=1#kontakt">
-          <input type="hidden" name="_replyto" id="h-replyto" value="" disabled>
           <input type="text" name="_honey" id="f-honey" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button class="btn btn-orange" type="submit" id="submit-btn">Odoslať dopyt</button>
         </form>
@@ -2546,8 +2549,6 @@ form.addEventListener('submit', function(ev){
   summaryBox.textContent = lastSummary;
   document.getElementById('copy-status').textContent = '';
 
-  var kontakt = fieldVal('f-kontakt');
-  var emailMatch = kontakt.match(/[^\s@]+@[^\s@]+\.[^\s@]+/);
   var odhad = (['lehoty','aplikacia'].indexOf(balikSel.value) !== -1)
     ? 'podľa rozsahu — potvrdíme po krátkom rozhovore'
     : fmt(s.webPrice) + ' jednorazovo + ' + fmt(s.monthPrice) +
@@ -2560,20 +2561,14 @@ form.addEventListener('submit', function(ev){
       : 'Nie';
     document.getElementById('h-odhad').value = odhad;
     document.getElementById('h-zhrnutie').value = lastSummary;
-    var replyto = document.getElementById('h-replyto');
-    if(emailMatch){
-      replyto.value = emailMatch[0];
-      replyto.disabled = false;
-    } else {
-      replyto.value = '';
-      replyto.disabled = true;
-    }
+    document.getElementById('form-error').hidden = true;
     sending = true;
     submitBtn.textContent = 'Odosielam…';
     submitBtn.setAttribute('aria-disabled', 'true');
     /* Klasický POST: preventDefault tu zámerne nevoláme, prehliadač
-       formulár odošle na FormSubmit a po odoslaní sa vráti cez _next
-       na rejnox.sk/?odoslane=1#kontakt. */
+       formulár odošle na /api/dopyt (Cloudflare) a po odoslaní sa
+       návštevník vráti na /?odoslane=1#kontakt, pri chybe na
+       /?chyba=1#kontakt. */
   } catch(err) {
     ev.preventDefault();
     sending = false;
@@ -2596,11 +2591,29 @@ window.addEventListener('pageshow', function(){
   submitBtn.removeAttribute('aria-disabled');
 });
 
-/* návrat z FormSubmit po úspešnom odoslaní: ?odoslane=1#kontakt */
+/* návrat z /api/dopyt po odoslaní: ?odoslane=1#kontakt (úspech)
+   alebo ?chyba=1#kontakt (chyba — formulár zostáva viditeľný) */
 (function(){
   var params;
   try { params = new URLSearchParams(window.location.search); }
   catch(e){ return; }
+  if(params.get('chyba') === '1'){
+    try {
+      window.history.replaceState(null, '', window.location.pathname + '#kontakt');
+    } catch(e){}
+    sending = false;
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Odoslať dopyt';
+    submitBtn.removeAttribute('aria-disabled');
+    confirmBox.classList.remove('show');
+    form.style.display = '';
+    var formError = document.getElementById('form-error');
+    formError.hidden = false;
+    var revealWrap = form.closest ? form.closest('.reveal') : null;
+    if(revealWrap) revealWrap.classList.add('in');
+    formError.scrollIntoView({behavior:'auto', block:'center'});
+    return;
+  }
   if(params.get('odoslane') !== '1') return;
   try {
     window.history.replaceState(null, '', window.location.pathname + '#zaujem');
