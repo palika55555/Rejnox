@@ -1,10 +1,24 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  // REJNOX digitálny web (rejnox.sk) — statický web, žiadny Next/OpenNext worker.
+  // REJNOX digitálny web (rejnox.sk) — statický web + Worker pre formulár.
   // Názov musí sedieť s názvom projektu v Cloudflare (Workers & Pages).
   "name": "rejnox",
+  "main": "src/index.js",
   "compatibility_date": "2025-12-01",
-  "assets": { "directory": "./public" },
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    // Worker beží len pre /api/* (formulár), zvyšok obslúžia statické súbory.
+    "run_worker_first": ["/api/*"]
+  },
+  // Odosielanie dopytov priamo cez Cloudflare Email Sending.
+  // Binding je obmedzený na overenú destination adresu.
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "destination_address": "rejnoxx@gmail.com"
+    }
+  ],
   // Tajné hodnoty v dashboarde sa pri nasadení nesmú zmazať.
   "keep_vars": true,
   "observability": { "enabled": true }
