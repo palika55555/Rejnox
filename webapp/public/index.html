@@ -2032,13 +2032,13 @@ footer{
           <li><span class="li-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>Odpoveď s návrhom balíka a pevnou cenou</li>
           <li><span class="li-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 11.5 2 2 4-4.5"/></svg></span>Bez nátlaku a bez viazanosti</li>
           <li><span class="li-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span>REJNOX · rejnox.sk · východné Slovensko</li>
-          <li><span class="li-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg></span><a href="mailto:rejnoxx@gmail.com">rejnoxx@gmail.com</a></li>
+          <li><span class="li-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg></span><a href="mailto:support@rejnox.sk">support@rejnox.sk</a></li>
         </ul>
         <p class="pilot-note"><strong>Ako to funguje:</strong> po odoslaní formulára nám dopyt príde e-mailom vrátane zvoleného balíka a odhadu ceny z kalkulačky. Ozveme sa vám s konkrétnou ponukou.</p>
       </div>
 
       <div class="reveal d1">
-        <form id="interest-form" action="https://formsubmit.co/rejnoxx@gmail.com" method="POST" novalidate>
+        <form id="interest-form" action="https://formsubmit.co/support@rejnox.sk" method="POST" novalidate>
           <h3>Formulár predbežného záujmu</h3>
           <p class="sub">Stačí pár údajov. Polia označené <span style="color:var(--orange-dark);font-weight:800">*</span> sú povinné.</p>
           <div class="fields">
@@ -2137,7 +2137,7 @@ footer{
           <div class="summary-box" id="summary-box"></div>
           <div class="confirm-actions">
             <button class="btn" type="button" id="copy-btn">Skopírovať zhrnutie</button>
-            <a class="btn btn-ghost" id="mailto-btn" href="mailto:rejnoxx@gmail.com" hidden>Poslať e-mailom</a>
+            <a class="btn btn-ghost" id="mailto-btn" href="mailto:support@rejnox.sk" hidden>Poslať e-mailom</a>
             <button class="btn btn-ghost" type="button" id="edit-btn">Upraviť údaje</button>
             <span class="copy-status" id="copy-status"></span>
           </div>
@@ -2169,7 +2169,7 @@ footer{
           <span class="wm-text"><b>REJNO<span class="wm-x">X</span></b><span class="wm-sub">rejnox.sk</span></span>
         </a>
         <p>Tvoríme weby pre firmy (od 390 €, pilot pre prvé 3 firmy 290 €), vyvíjame vlastnú aplikáciu Lehoty a automatizujeme dopyty a recenzie.</p>
-        <p>Kontakt: <a class="foot-mail" href="mailto:rejnoxx@gmail.com">rejnoxx@gmail.com</a></p>
+        <p>Kontakt: <a class="foot-mail" href="mailto:support@rejnox.sk">support@rejnox.sk</a></p>
       </div>
       <nav class="foot-links" aria-label="Navigácia v pätičke">
         <a href="#dovera">Naša práca</a>
@@ -2490,8 +2490,8 @@ function showResult(sent, instant){
     mailtoBtn.hidden = true;
   } else {
     confirmTitle.textContent = 'Dopyt sa nepodarilo odoslať';
-    confirmText.textContent = 'Ospravedlňujeme sa, odoslanie sa nepodarilo spustiť. Skopírujte si zhrnutie nižšie a pošlite nám ho e-mailom na rejnoxx@gmail.com, alebo to skúste znova cez „Upraviť údaje“.';
-    mailtoBtn.href = 'mailto:rejnoxx@gmail.com?subject=' +
+    confirmText.textContent = 'Ospravedlňujeme sa, odoslanie sa nepodarilo spustiť. Skopírujte si zhrnutie nižšie a pošlite nám ho e-mailom na support@rejnox.sk, alebo to skúste znova cez „Upraviť údaje“.';
+    mailtoBtn.href = 'mailto:support@rejnox.sk?subject=' +
       encodeURIComponent('Nový dopyt z rejnox.sk') +
       '&body=' + encodeURIComponent(lastSummary);
     mailtoBtn.hidden = false;
