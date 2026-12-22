@@ -786,7 +786,6 @@ input.invalid{border-color:#d92d20;box-shadow:0 0 0 4px rgba(217,45,32,.12)}
 .error-msg{display:none;color:#b42318;font-size:.88rem;font-weight:700}
 .error-msg.show{display:block}
 form .btn{width:100%;margin-top:28px}
-.form-fine{color:var(--muted);font-size:.88rem;text-align:center;margin-top:15px;font-weight:600}
 .confirm{
   display:none;border:1px solid var(--line);background:var(--white);border-radius:26px;
   padding:40px;box-shadow:var(--shadow);
@@ -2023,6 +2022,7 @@ footer{
 
   <!-- FORMULÁR -->
   <section class="form-section" id="zaujem" aria-labelledby="form-h">
+    <span id="kontakt" aria-hidden="true"></span>
     <div class="wrap form-grid">
       <div class="form-side reveal">
         <p class="sec-tag">Kontakt</p>
@@ -2038,31 +2038,31 @@ footer{
       </div>
 
       <div class="reveal d1">
-        <form id="interest-form" novalidate>
+        <form id="interest-form" action="https://formsubmit.co/rejnoxx@gmail.com" method="POST" novalidate>
           <h3>Formulár predbežného záujmu</h3>
           <p class="sub">Stačí pár údajov. Polia označené <span style="color:var(--orange-dark);font-weight:800">*</span> sú povinné.</p>
           <div class="fields">
             <div class="field">
               <label for="f-meno">Vaše meno <span class="req">*</span></label>
-              <input type="text" id="f-meno" name="meno" autocomplete="name" placeholder="Napr. Ján Novák">
+              <input type="text" id="f-meno" name="Meno" autocomplete="name" placeholder="Napr. Ján Novák">
               <span class="error-msg" id="e-meno">Vyplňte prosím vaše meno.</span>
             </div>
             <div class="field">
               <label for="f-firma">Firma / živnosť</label>
-              <input type="text" id="f-firma" name="firma" autocomplete="organization" placeholder="Napr. Stavebniny Novák">
+              <input type="text" id="f-firma" name="Firma / živnosť" autocomplete="organization" placeholder="Napr. Stavebniny Novák">
             </div>
             <div class="field">
               <label for="f-kontakt">Telefón alebo e-mail <span class="req">*</span></label>
-              <input type="text" id="f-kontakt" name="kontakt" autocomplete="tel" placeholder="09xx xxx xxx alebo e-mail">
+              <input type="text" id="f-kontakt" name="Kontakt" autocomplete="tel" placeholder="09xx xxx xxx alebo e-mail">
               <span class="error-msg" id="e-kontakt">Zadajte telefón alebo e-mail, aby sme sa vedeli ozvať.</span>
             </div>
             <div class="field">
               <label for="f-mesto">Mesto / obec</label>
-              <input type="text" id="f-mesto" name="mesto" autocomplete="address-level2" placeholder="Napr. Michalovce">
+              <input type="text" id="f-mesto" name="Mesto / obec" autocomplete="address-level2" placeholder="Napr. Michalovce">
             </div>
             <div class="field">
               <label for="f-typ">Typ firmy</label>
-              <select id="f-typ" name="typ">
+              <select id="f-typ" name="Typ firmy">
                 <option value="">Vyberte…</option>
                 <option>Stavebniny</option>
                 <option>Betonárka / výrobňa</option>
@@ -2076,7 +2076,7 @@ footer{
             </div>
             <div class="field">
               <label for="f-maweb">Máte už web?</label>
-              <select id="f-maweb" name="maweb">
+              <select id="f-maweb" name="Súčasný web">
                 <option value="">Vyberte…</option>
                 <option>Nie, nemám web</option>
                 <option>Áno, ale je starý / nefunguje dobre</option>
@@ -2086,7 +2086,7 @@ footer{
             </div>
             <div class="field">
               <label for="f-balik">Zvolený balík</label>
-              <select id="f-balik" name="balik">
+              <select id="f-balik">
                 <option value="vizitka">Web Vizitka — 390 € jednorazovo</option>
                 <option value="firma">Web Firma — 690 € jednorazovo</option>
                 <option value="sprava">Len Správa a rast — 49 € / mesiac</option>
@@ -2098,7 +2098,7 @@ footer{
             </div>
             <div class="field">
               <label for="f-modul">Záujem o dopytového asistenta (+29 € / mes.)</label>
-              <select id="f-modul" name="modul">
+              <select id="f-modul" name="Dopytový asistent">
                 <option value="">Vyberte…</option>
                 <option>Áno, chcem ho hneď</option>
                 <option>Možno neskôr</option>
@@ -2108,18 +2108,26 @@ footer{
             </div>
             <div class="field full">
               <label class="check-field">
-                <input type="checkbox" id="f-pilot" name="pilot">
+                <input type="checkbox" id="f-pilot">
                 <span><b>Mám záujem o pilotnú cenu 290 €</b><span class="check-desc">Pilot pre prvé 3 firmy pri balíku Web Vizitka (bežná cena 390 €), výmenou za spätnú väzbu a možnosť uviesť hotový web ako ukážku práce.</span></span>
               </label>
             </div>
             <div class="field full">
               <label for="f-sprava">Správa pre nás</label>
-              <textarea id="f-sprava" name="sprava" placeholder="Čo robí vaša firma a čo potrebujete? Napr. nový web, viac dopytov, lehoty v prevádzke, aplikáciu na mieru…"></textarea>
+              <textarea id="f-sprava" name="Správa" placeholder="Čo robí vaša firma a čo potrebujete? Napr. nový web, viac dopytov, lehoty v prevádzke, aplikáciu na mieru…"></textarea>
             </div>
           </div>
+          <input type="hidden" name="Zvolený balík" id="h-balik" value="">
+          <input type="hidden" name="Pilotná cena" id="h-pilot" value="Nie">
+          <input type="hidden" name="Odhad z kalkulačky" id="h-odhad" value="">
+          <input type="hidden" name="Zhrnutie dopytu" id="h-zhrnutie" value="">
+          <input type="hidden" name="_subject" value="Nový dopyt z rejnox.sk">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_next" value="https://rejnox.sk/?odoslane=1#kontakt">
+          <input type="hidden" name="_replyto" id="h-replyto" value="" disabled>
           <input type="text" name="_honey" id="f-honey" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button class="btn btn-orange" type="submit" id="submit-btn">Odoslať dopyt</button>
-          <p class="form-fine">Bez záväzku. Dopyt odošleme na <a href="mailto:rejnoxx@gmail.com">rejnoxx@gmail.com</a> a ozveme sa vám.</p>
         </form>
 
         <div class="confirm" id="confirm" role="status" aria-live="polite">
@@ -2464,11 +2472,51 @@ document.getElementById('f-balik').addEventListener('change', function(){
   }
 });
 
+var submitBtn = document.getElementById('submit-btn');
+var confirmTitle = document.getElementById('confirm-title');
+var confirmText = document.getElementById('confirm-text');
+var confirmIcon = document.getElementById('confirm-icon');
+var mailtoBtn = document.getElementById('mailto-btn');
+var copyBtn = document.getElementById('copy-btn');
+var okIcon = '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+var errIcon = '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5"/><path d="M12 16.5v.5"/><circle cx="12" cy="12" r="9.2"/></svg>';
+
+function showResult(sent, instant){
+  confirmBox.classList.toggle('error', !sent);
+  confirmIcon.innerHTML = sent ? okIcon : errIcon;
+  if(sent){
+    confirmTitle.textContent = 'Dopyt bol odoslaný';
+    confirmText.textContent = 'Ďakujeme, váš dopyt bol odoslaný. Ozveme sa vám s konkrétnou ponukou.';
+    mailtoBtn.hidden = true;
+  } else {
+    confirmTitle.textContent = 'Dopyt sa nepodarilo odoslať';
+    confirmText.textContent = 'Ospravedlňujeme sa, odoslanie sa nepodarilo spustiť. Skopírujte si zhrnutie nižšie a pošlite nám ho e-mailom na rejnoxx@gmail.com, alebo to skúste znova cez „Upraviť údaje“.';
+    mailtoBtn.href = 'mailto:rejnoxx@gmail.com?subject=' +
+      encodeURIComponent('Nový dopyt z rejnox.sk') +
+      '&body=' + encodeURIComponent(lastSummary);
+    mailtoBtn.hidden = false;
+  }
+  summaryBox.textContent = lastSummary;
+  summaryBox.style.display = lastSummary ? '' : 'none';
+  copyBtn.hidden = !lastSummary;
+  form.style.display = 'none';
+  confirmBox.classList.add('show');
+  var revealWrap = confirmBox.closest ? confirmBox.closest('.reveal') : null;
+  if(revealWrap) revealWrap.classList.add('in');
+  confirmBox.scrollIntoView({behavior: instant ? 'auto' : 'smooth', block:'center'});
+}
+
+var sending = false;
+
 form.addEventListener('submit', function(ev){
-  ev.preventDefault();
+  if(sending){
+    ev.preventDefault();
+    return;
+  }
   var okMeno = validate('f-meno','e-meno');
   var okKontakt = validate('f-kontakt','e-kontakt');
   if(!okMeno || !okKontakt){
+    ev.preventDefault();
     document.getElementById(!okMeno ? 'f-meno' : 'f-kontakt').focus();
     return;
   }
@@ -2504,76 +2552,35 @@ form.addEventListener('submit', function(ev){
     ? 'podľa rozsahu — potvrdíme po krátkom rozhovore'
     : fmt(s.webPrice) + ' jednorazovo + ' + fmt(s.monthPrice) +
       ' mesačne (prvý rok spolu ' + fmt(s.year) + ')';
-  var payload = {
-    'Meno': fieldVal('f-meno'),
-    'Firma / živnosť': fieldVal('f-firma') || '—',
-    'Kontakt': kontakt,
-    'Mesto / obec': fieldVal('f-mesto') || '—',
-    'Typ firmy': fieldVal('f-typ') || '—',
-    'Súčasný web': fieldVal('f-maweb') || '—',
-    'Zvolený balík': balikText,
-    'Pilotná cena': document.getElementById('f-pilot').checked
+
+  try {
+    document.getElementById('h-balik').value = balikText;
+    document.getElementById('h-pilot').value = document.getElementById('f-pilot').checked
       ? 'Áno — záujem o pilotnú cenu 290 € (pilot pre prvé 3 firmy, Web Vizitka)'
-      : 'Nie',
-    'Dopytový asistent': fieldVal('f-modul') || '—',
-    'Odhad z kalkulačky': odhad,
-    'Správa': fieldVal('f-sprava') || '—',
-    'Zhrnutie dopytu': lastSummary,
-    '_subject': 'Nový dopyt z rejnox.sk',
-    '_template': 'table',
-    '_honey': document.getElementById('f-honey').value
-  };
-  if(emailMatch) payload['_replyto'] = emailMatch[0];
-
-  var submitBtn = document.getElementById('submit-btn');
-  var confirmTitle = document.getElementById('confirm-title');
-  var confirmText = document.getElementById('confirm-text');
-  var confirmIcon = document.getElementById('confirm-icon');
-  var mailtoBtn = document.getElementById('mailto-btn');
-  var okIcon = '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
-  var errIcon = '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5"/><path d="M12 16.5v.5"/><circle cx="12" cy="12" r="9.2"/></svg>';
-
-  function showResult(sent){
-    confirmBox.classList.toggle('error', !sent);
-    confirmIcon.innerHTML = sent ? okIcon : errIcon;
-    if(sent){
-      confirmTitle.textContent = 'Dopyt bol odoslaný';
-      confirmText.textContent = 'Ďakujeme, váš dopyt sme odoslali na rejnoxx@gmail.com. Ozveme sa vám s konkrétnou ponukou.';
-      mailtoBtn.hidden = true;
+      : 'Nie';
+    document.getElementById('h-odhad').value = odhad;
+    document.getElementById('h-zhrnutie').value = lastSummary;
+    var replyto = document.getElementById('h-replyto');
+    if(emailMatch){
+      replyto.value = emailMatch[0];
+      replyto.disabled = false;
     } else {
-      confirmTitle.textContent = 'Dopyt sa nepodarilo odoslať';
-      confirmText.textContent = 'Ospravedlňujeme sa, odoslanie zlyhalo. Skopírujte si zhrnutie nižšie a pošlite nám ho e-mailom na rejnoxx@gmail.com, alebo to skúste znova cez „Upraviť údaje“.';
-      mailtoBtn.href = 'mailto:rejnoxx@gmail.com?subject=' +
-        encodeURIComponent('Nový dopyt z rejnox.sk') +
-        '&body=' + encodeURIComponent(lastSummary);
-      mailtoBtn.hidden = false;
+      replyto.value = '';
+      replyto.disabled = true;
     }
-    form.style.display = 'none';
-    confirmBox.classList.add('show');
-    confirmBox.scrollIntoView({behavior:'smooth', block:'center'});
-  }
-
-  submitBtn.disabled = true;
-  submitBtn.textContent = 'Odosielam…';
-  fetch('https://formsubmit.co/ajax/rejnoxx@gmail.com', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'Accept': 'application/json'
-    },
-    body: JSON.stringify(payload)
-  }).then(function(res){
-    return res.json().catch(function(){ return {}; }).then(function(data){
-      var ok = res.ok && String(data.success) === 'true';
-      if(!ok) throw new Error('Odoslanie zlyhalo');
-      showResult(true);
-    });
-  }).catch(function(){
-    showResult(false);
-  }).then(function(){
-    submitBtn.disabled = false;
+    sending = true;
+    submitBtn.textContent = 'Odosielam…';
+    submitBtn.setAttribute('aria-disabled', 'true');
+    /* Klasický POST: preventDefault tu zámerne nevoláme, prehliadač
+       formulár odošle na FormSubmit a po odoslaní sa vráti cez _next
+       na rejnox.sk/?odoslane=1#kontakt. */
+  } catch(err) {
+    ev.preventDefault();
+    sending = false;
     submitBtn.textContent = 'Odoslať dopyt';
-  });
+    submitBtn.removeAttribute('aria-disabled');
+    showResult(false);
+  }
 });
 
 document.getElementById('edit-btn').addEventListener('click', function(){
@@ -2581,6 +2588,27 @@ document.getElementById('edit-btn').addEventListener('click', function(){
   form.style.display = '';
   form.scrollIntoView({behavior:'smooth', block:'center'});
 });
+
+/* návrat tlačidlom Späť nesmie nechať tlačidlo visieť na „Odosielam…“ */
+window.addEventListener('pageshow', function(){
+  sending = false;
+  submitBtn.textContent = 'Odoslať dopyt';
+  submitBtn.removeAttribute('aria-disabled');
+});
+
+/* návrat z FormSubmit po úspešnom odoslaní: ?odoslane=1#kontakt */
+(function(){
+  var params;
+  try { params = new URLSearchParams(window.location.search); }
+  catch(e){ return; }
+  if(params.get('odoslane') !== '1') return;
+  try {
+    window.history.replaceState(null, '', window.location.pathname + '#zaujem');
+  } catch(e){}
+  lastSummary = '';
+  document.getElementById('edit-btn').textContent = 'Odoslať ďalší dopyt';
+  showResult(true, true);
+})();
 
 document.getElementById('copy-btn').addEventListener('click', function(){
   var status = document.getElementById('copy-status');
