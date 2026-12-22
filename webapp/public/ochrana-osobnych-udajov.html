@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Ochrana osobných údajov na rejnox.sk: aké údaje formulár zbiera, na čo ich používame, ako dlho ich uchovávame a aké máte práva. Kontakt support@rejnox.sk.">
+<link rel="canonical" href="https://rejnox.sk/ochrana-osobnych-udajov">
+<meta property="og:title" content="Ochrana osobných údajov — REJNOX">
+<meta property="og:description" content="Aké údaje formulár na rejnox.sk zbiera, na čo ich používame a aké máte práva.">
+<meta property="og:url" content="https://rejnox.sk/ochrana-osobnych-udajov">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://rejnox.sk/og.svg">
+<meta property="og:locale" content="sk_SK">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ochrana osobných údajov — REJNOX">
+<meta name="twitter:description" content="Aké údaje formulár na rejnox.sk zbiera, na čo ich používame a aké máte práva.">
+<meta name="twitter:image" content="https://rejnox.sk/og.svg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='14' fill='%230f3aa6'/%3E%3Cpath d='M15 36V12h9.5a6 6 0 0 1 0 12H15' fill='none' stroke='white' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M23 24 34 36' fill='none' stroke='%23ff6a2b' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<title>Ochrana osobných údajov — REJNOX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f8fc;
+  --white:#ffffff;
+  --ink:#0b1526;
+  --ink-2:#33415c;
+  --muted:#5d6d85;
+  --line:#e1e8f3;
+  --cobalt:#1a52d8;
+  --cobalt-dark:#0f3aa6;
+  --cobalt-deep:#081c4d;
+  --navy:#0a1a3d;
+  --sky:#e9effe;
+  --sky-2:#f0f4fe;
+  --orange:#ff6a2b;
+  --orange-dark:#e0521a;
+  --green-ok:#12805c;
+  --radius:22px;
+  --shadow:0 18px 44px -18px rgba(10,26,61,.20);
+  --shadow-sm:0 8px 26px -12px rgba(10,26,61,.16);
+  --head:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:108px}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--sans);font-size:17px;line-height:1.62;font-weight:500;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+::selection{background:#c9d9fb}
+a{color:inherit}
+.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
+h1,h2,h3,h4{font-family:var(--head);font-weight:800;letter-spacing:-.022em;margin:0;line-height:1.14}
+p{margin:0}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-height:54px;padding:14px 30px;border-radius:14px;border:2px solid var(--cobalt);
+  background:var(--cobalt);color:#fff;font:inherit;font-weight:800;font-size:1rem;
+  text-decoration:none;cursor:pointer;
+  transition:transform .18s ease,background .18s ease,border-color .18s ease,box-shadow .18s ease;
+  box-shadow:0 12px 26px -12px rgba(26,82,216,.55);
+}
+.btn:hover{background:var(--cobalt-dark);border-color:var(--cobalt-dark);transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn-orange{background:var(--orange);border-color:var(--orange);box-shadow:0 12px 26px -12px rgba(255,106,43,.6)}
+.btn-orange:hover{background:var(--orange-dark);border-color:var(--orange-dark)}
+.btn-ghost{background:var(--white);color:var(--ink);border-color:var(--line);box-shadow:none}
+.btn-ghost:hover{background:var(--sky-2);border-color:#c4d3ef;color:var(--cobalt-dark)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{
+  outline:3px solid rgba(26,82,216,.45);outline-offset:2px;
+}
+
+/* scroll reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.8,.3,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+
+/* ---------- hlavička: plávajúci sklenený panel + logo REJNOX ---------- */
+header{
+  position:sticky;top:0;z-index:50;padding-top:14px;
+}
+header::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(246,248,252,.92) 0%,rgba(246,248,252,0) 100%);
+}
+.scroll-progress{
+  position:absolute;top:0;left:0;right:0;height:3px;z-index:2;pointer-events:none;
+}
+.scroll-progress i{
+  display:block;height:100%;width:0;border-radius:0 99px 99px 0;
+  background:linear-gradient(90deg,var(--cobalt),var(--orange));
+}
+.nav{
+  position:relative;display:flex;align-items:center;gap:26px;
+  padding:10px 12px 10px 14px;border-radius:22px;
+  background:rgba(255,255,255,.78);
+  backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);
+  border:1px solid rgba(213,224,243,.95);
+  box-shadow:0 20px 42px -24px rgba(10,26,61,.38),inset 0 1px 0 rgba(255,255,255,.9);
+  transition:box-shadow .25s ease,background .25s ease;
+}
+header.scrolled .nav{
+  background:rgba(255,255,255,.93);
+  box-shadow:0 24px 48px -22px rgba(10,26,61,.45),inset 0 1px 0 rgba(255,255,255,.9);
+}
+/* logo: výrazné R s oranžovou nožičkou v kobaltovom štvorci */
+.wordmark{text-decoration:none;display:flex;align-items:center;gap:13px;line-height:1.15;flex:none}
+.wordmark .mark{width:46px;height:46px;flex:none;display:block}
+.wordmark .mark svg{
+  width:100%;height:100%;display:block;
+  filter:drop-shadow(0 10px 16px rgba(26,82,216,.35));
+  transition:transform .35s cubic-bezier(.22,.8,.3,1);
+}
+.wordmark .mark .leg{transition:transform .35s cubic-bezier(.22,.8,.3,1)}
+.wordmark:hover .mark svg{transform:rotate(-5deg) scale(1.05)}
+.wordmark:hover .mark .leg{transform:translate(1.6px,1.6px)}
+.wm-text{display:flex;flex-direction:column;gap:2px}
+.wordmark b{
+  font-family:var(--head);font-weight:800;font-size:1.24rem;display:block;
+  letter-spacing:.015em;line-height:1;color:var(--ink);
+}
+.wordmark .wm-x{color:var(--orange)}
+.wordmark .wm-sub{
+  font-size:.74rem;font-weight:800;letter-spacing:.22em;
+  color:var(--cobalt);line-height:1;
+}
+.nav-links{display:flex;gap:2px;margin-left:auto}
+.nav-links a{
+  text-decoration:none;font-size:.95rem;font-weight:700;color:var(--ink-2);
+  min-height:44px;display:inline-flex;align-items:center;padding:9px 15px;border-radius:999px;
+  transition:background .16s ease,color .16s ease;
+}
+.nav-links a:hover{background:var(--sky);color:var(--cobalt-dark)}
+.nav-links a.active{background:var(--navy);color:#fff}
+.nav .btn-cta{
+  min-height:47px;padding:11px 23px;border-radius:999px;flex:none;
+}
+.nav .btn-cta svg{transition:transform .2s ease}
+.nav .btn-cta:hover svg{transform:translateX(3px)}
+.menu-btn{
+  display:none;width:47px;height:47px;flex:none;cursor:pointer;
+  border:1.5px solid var(--line);border-radius:15px;background:var(--white);
+  flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0;
+  transition:border-color .16s ease,background .16s ease;
+}
+.menu-btn:hover{border-color:#b9ccf2;background:var(--sky-2)}
+.menu-btn span{
+  display:block;width:20px;height:2.4px;border-radius:99px;background:var(--ink);
+  transition:transform .25s ease,opacity .2s ease;
+}
+.menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(7.4px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-7.4px) rotate(-45deg)}
+.mobile-menu{
+  position:relative;margin-top:10px;padding:10px;border-radius:22px;
+  background:rgba(255,255,255,.96);
+  backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);
+  border:1px solid rgba(213,224,243,.95);
+  box-shadow:0 28px 52px -24px rgba(10,26,61,.45);
+}
+.mobile-menu:not([hidden]){animation:menuIn .28s cubic-bezier(.22,.8,.3,1) both}
+@keyframes menuIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.mobile-menu a{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  text-decoration:none;font-weight:700;color:var(--ink-2);font-size:1.02rem;
+  min-height:52px;padding:13px 16px;border-radius:15px;
+  transition:background .15s ease,color .15s ease;
+}
+.mobile-menu a:hover{background:var(--sky);color:var(--cobalt-dark)}
+.mobile-menu a.active{background:var(--navy);color:#fff}
+.mobile-menu a svg{flex:none;opacity:.55}
+.mobile-menu .btn{width:100%;margin-top:8px;border-radius:15px;justify-content:center;color:#fff}
+.mobile-menu a.btn:hover{background:var(--orange-dark);color:#fff}
+@media (min-width:981px){.mobile-menu{display:none}}
+@media (max-width:980px){
+  .nav-links{display:none}
+  .nav .btn-cta{margin-left:auto}
+  .menu-btn{display:flex}
+}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:76px 0 84px;overflow:hidden}
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(circle,#c7d6f5 1.4px,transparent 1.5px);
+  background-size:26px 26px;
+  -webkit-mask-image:linear-gradient(115deg,transparent 42%,#000 78%,transparent 100%);
+          mask-image:linear-gradient(115deg,transparent 42%,#000 78%,transparent 100%);
+  opacity:.55;
+}
+.hero-shape{
+  position:absolute;right:-190px;top:-150px;width:620px;height:620px;border-radius:50%;
+  background:var(--sky);pointer-events:none;
+}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:64px;align-items:center}
+.hero h1{font-size:clamp(2.5rem,5vw,4rem);line-height:1.08;max-width:12.5em}
+.hero h1 .hl{color:var(--cobalt);position:relative;white-space:nowrap}
+.hero h1 .hl::after{
+  content:"";position:absolute;left:0;right:0;bottom:.04em;height:.14em;border-radius:99px;
+  background:var(--orange);opacity:.9;
+}
+.hero .intro{margin-top:26px;font-size:1.14rem;line-height:1.68;color:var(--ink-2);max-width:35em;font-weight:500}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+.hero-note{margin-top:20px;font-size:.93rem;color:var(--muted);font-weight:600;display:flex;align-items:center;gap:8px}
+.hero-note svg{flex:none}
+.price-strip{
+  margin-top:48px;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);display:grid;grid-template-columns:repeat(3,1fr);overflow:hidden;
+}
+.price-strip div{padding:20px 24px}
+.price-strip div+div{border-left:1px solid var(--line)}
+.price-strip b{font-family:var(--head);font-weight:800;font-size:1.55rem;display:block;line-height:1.15;letter-spacing:-.02em}
+.price-strip b em{font-style:normal;color:var(--cobalt)}
+.price-strip span{font-size:.88rem;color:var(--muted);font-weight:600}
+
+/* telefón s ukážkou webu */
+.phone-zone{position:relative;display:flex;justify-content:center}
+.phone{
+  position:relative;width:min(348px,100%);background:var(--ink);border-radius:46px;padding:11px;
+  box-shadow:0 44px 80px -32px rgba(8,28,77,.5);transform:rotate(1.6deg);
+}
+.phone-screen{background:#fff;border-radius:37px;overflow:hidden;min-height:600px;display:flex;flex-direction:column}
+.phone-notch{height:26px;display:flex;justify-content:center;align-items:center;background:#fff}
+.phone-notch i{width:104px;height:22px;background:var(--ink);border-radius:99px;display:block}
+.browser-bar{
+  display:flex;align-items:center;gap:8px;margin:2px 14px 0;padding:8px 14px;
+  background:var(--sky-2);border-radius:99px;font-size:.8rem;font-weight:700;color:var(--muted);
+}
+.browser-bar svg{flex:none}
+.site-hero{background:var(--cobalt);color:#fff;padding:26px 24px 24px;margin-top:14px;position:relative;overflow:hidden}
+.site-hero::after{
+  content:"";position:absolute;right:-46px;bottom:-70px;width:170px;height:170px;border-radius:50%;
+  border:26px solid rgba(255,255,255,.14);
+}
+.sample-tag{
+  display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);
+  font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  padding:4px 10px;border-radius:99px;margin-bottom:12px;position:relative;z-index:1;
+}
+.site-hero .firm{font-family:var(--head);font-weight:800;font-size:1.62rem;line-height:1.16;letter-spacing:-.02em;position:relative;z-index:1}
+.site-hero .what{margin-top:8px;color:#cfdefc;font-size:.95rem;line-height:1.5;position:relative;z-index:1;max-width:17em}
+.site-actions{display:flex;gap:10px;padding:18px 20px 4px}
+.site-actions span{
+  flex:1;text-align:center;padding:13px 10px;border-radius:12px;font-weight:800;font-size:.95rem;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+}
+.site-actions .call{background:var(--orange);color:#fff}
+.site-actions .ask{border:2px solid var(--line);color:var(--ink)}
+.site-info{padding:16px 20px 6px;display:grid;gap:0}
+.site-info .row{
+  display:flex;justify-content:space-between;gap:16px;padding:11px 2px;
+  border-bottom:1px solid var(--line);font-size:.93rem;
+}
+.site-info dt{color:var(--muted);font-weight:600}
+.site-info dd{margin:0;font-weight:800;text-align:right}
+.site-services{padding:16px 20px 22px}
+.site-services h4{font-size:.82rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;font-family:var(--sans);font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:var(--sky-2);border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:.88rem;font-weight:700;color:var(--ink-2)}
+.notify{
+  position:absolute;left:-58px;bottom:64px;width:262px;background:#fff;border-radius:18px;
+  box-shadow:0 26px 50px -18px rgba(8,28,77,.35);padding:16px 18px;border:1px solid var(--line);
+  transform:rotate(-2deg);
+}
+.notify .n-top{display:flex;align-items:center;gap:9px;margin-bottom:7px}
+.notify .n-ico{
+  width:32px;height:32px;border-radius:10px;background:var(--sky);color:var(--cobalt);
+  display:grid;place-items:center;flex:none;
+}
+.notify b{font-size:.95rem}
+.notify .n-top span{margin-left:auto;font-size:.78rem;color:var(--muted);font-weight:700}
+.notify p{font-size:.9rem;color:var(--ink-2);line-height:1.5}
+.notify .n-reply{margin-top:10px;background:var(--sky-2);border-radius:11px;padding:9px 12px;font-size:.86rem;font-weight:700;color:var(--cobalt-dark)}
+.phone-caption{margin-top:26px;text-align:center;font-size:.9rem;color:var(--muted);font-weight:600}
+
+.audience{
+  margin-top:76px;background:var(--navy);border-radius:var(--radius);color:#dbe6fb;
+  padding:26px 34px;display:flex;flex-wrap:wrap;gap:12px 14px;align-items:center;
+  box-shadow:var(--shadow);
+}
+.audience b{color:#fff;font-family:var(--head);margin-right:8px}
+.audience span{
+  border:1px solid rgba(219,230,251,.35);border-radius:999px;padding:7px 16px;
+  font-size:.93rem;font-weight:700;
+}
+
+/* ---------- sekcie ---------- */
+section{padding:96px 0}
+.sec-head{max-width:760px;margin-bottom:56px}
+.sec-head.center{margin-inline:auto;text-align:center}
+.sec-tag{
+  display:inline-flex;align-items:center;gap:8px;font-size:.85rem;font-weight:800;
+  letter-spacing:.09em;text-transform:uppercase;color:var(--cobalt);margin-bottom:18px;
+}
+.sec-tag::before{content:"";width:26px;height:3px;border-radius:99px;background:var(--orange)}
+.sec-head.center .sec-tag::after{content:"";width:26px;height:3px;border-radius:99px;background:var(--orange)}
+.sec-head h2{font-size:clamp(2rem,3.8vw,2.9rem)}
+.sec-head .lead{margin-top:18px;color:var(--ink-2);font-size:1.09rem;line-height:1.68}
+
+/* čo firma potrebuje */
+.needs-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:start}
+.needs-sticky{position:sticky;top:110px}
+.needs-sticky .big-quote{
+  margin-top:34px;background:var(--sky);border-radius:var(--radius);padding:30px;
+  font-family:var(--head);font-weight:700;font-size:1.28rem;line-height:1.45;letter-spacing:-.015em;
+}
+.needs-sticky .big-quote em{font-style:normal;color:var(--cobalt)}
+.need-list{display:grid;gap:18px}
+.need{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+  padding:30px 32px;display:grid;grid-template-columns:56px 1fr;gap:22px;align-items:start;
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.need:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#c9d8f6}
+.need .n-ico{
+  width:56px;height:56px;border-radius:16px;background:var(--sky);color:var(--cobalt);
+  display:grid;place-items:center;
+}
+.need:nth-child(2) .n-ico{background:#ffe9dd;color:var(--orange-dark)}
+.need:nth-child(4) .n-ico{background:#ffe9dd;color:var(--orange-dark)}
+.need h3{font-size:1.32rem;margin-bottom:8px}
+.need p{color:var(--ink-2);font-size:1rem}
+
+/* ---------- cenník ---------- */
+.pricing{background:var(--white);border-block:1px solid var(--line)}
+.web-cards{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}
+.plan{
+  border:1.5px solid var(--line);border-radius:26px;padding:38px;background:var(--white);
+  display:flex;flex-direction:column;position:relative;
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.plan:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.plan.featured{background:var(--navy);border-color:var(--navy);color:#e6edfb;box-shadow:0 34px 64px -28px rgba(8,28,77,.55)}
+.plan .badge{
+  position:absolute;top:-16px;right:30px;background:var(--orange);color:#fff;
+  font-size:.82rem;font-weight:800;padding:7px 16px;border-radius:999px;
+  box-shadow:0 10px 22px -8px rgba(255,106,43,.7);
+}
+.plan h3{font-size:1.55rem}
+.plan .for{color:var(--muted);margin-top:9px;font-size:.99rem;line-height:1.6;max-width:26em}
+.plan.featured .for{color:#a9bde0}
+.plan .amount{margin:28px 0 6px;display:flex;align-items:baseline;gap:10px}
+.plan .amount b{font-family:var(--head);font-weight:800;font-size:3rem;letter-spacing:-.03em;line-height:1}
+.plan .amount span{color:var(--muted);font-weight:700;font-size:.95rem}
+.plan.featured .amount span{color:#a9bde0}
+.plan ul{list-style:none;margin:22px 0 32px;padding:24px 0 0;border-top:1px solid var(--line);display:grid;gap:12px}
+.plan.featured ul{border-color:rgba(230,237,251,.18)}
+.plan li{display:flex;gap:12px;align-items:flex-start;color:var(--ink-2);font-size:1rem}
+.plan.featured li{color:#d3def5}
+.plan li svg{flex:none;margin-top:3px;color:var(--cobalt)}
+.plan.featured li svg{color:var(--orange)}
+.plan .btn{margin-top:auto;width:100%}
+.plan.featured .btn{background:var(--orange);border-color:var(--orange);box-shadow:0 14px 28px -12px rgba(255,106,43,.65)}
+.plan.featured .btn:hover{background:var(--orange-dark);border-color:var(--orange-dark)}
+.pilot-box{margin-top:18px;background:#fff4ec;border:1.5px solid #ffd9c2;border-radius:16px;padding:18px 20px}
+.pilot-box b{font-family:var(--head);font-weight:800;font-size:1.18rem;color:#b23c0e;display:block;letter-spacing:-.015em}
+.pilot-box p{color:#7a3c1c;font-size:.96rem;line-height:1.6;margin-top:6px}
+.pilot-box .spl{margin-top:12px;padding-top:12px;border-top:1px dashed #f2c49e;color:var(--ink-2);font-weight:700}
+.opt-pilot{margin-top:12px}
+.opt-pilot input{accent-color:var(--orange-dark)}
+.opt.opt-pilot:has(input:checked){border-color:var(--orange);background:#fff4ec;box-shadow:0 0 0 3px rgba(255,106,43,.16)}
+.opt.opt-pilot:has(input:checked) b{color:#b23c0e}
+.check-field{display:grid;grid-template-columns:26px 1fr;gap:14px;align-items:start;background:#fff4ec;border:1.5px solid #ffd9c2;border-radius:16px;padding:18px 20px;cursor:pointer;font-size:1rem;transition:border-color .16s ease,box-shadow .16s ease}
+.check-field:hover{border-color:#f2b98c}
+.check-field:has(input:checked){border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,106,43,.16)}
+.check-field input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--orange-dark);cursor:pointer}
+.check-field b{display:block;font-weight:800;line-height:1.4}
+.check-field .check-desc{display:block;color:#7a3c1c;font-size:.92rem;font-weight:600;line-height:1.55;margin-top:4px}
+.monthly{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}
+.month-plan{
+  border:1.5px solid var(--line);border-radius:26px;padding:32px 34px;background:var(--sky-2);
+  display:flex;flex-direction:column;gap:14px;
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.month-plan:hover{transform:translateY(-4px);box-shadow:var(--shadow-sm)}
+.month-plan .mp-top{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
+.month-plan h3{font-size:1.35rem}
+.month-plan .for{color:var(--muted);font-size:.96rem;margin-top:6px;line-height:1.58}
+.month-plan .amount{text-align:right;flex:none}
+.month-plan .amount b{font-family:var(--head);font-weight:800;font-size:2.1rem;letter-spacing:-.03em;line-height:1;display:block}
+.month-plan .amount span{color:var(--muted);font-weight:700;font-size:.86rem}
+.month-plan ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.month-plan li{display:flex;gap:11px;color:var(--ink-2);font-size:.98rem;align-items:flex-start}
+.month-plan li svg{flex:none;margin-top:3px;color:var(--cobalt)}
+.month-plan .mp-link{
+  margin-top:auto;align-self:flex-start;background:none;border:0;padding:6px 0;cursor:pointer;
+  font:inherit;font-weight:800;color:var(--cobalt);text-decoration:none;min-height:44px;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.month-plan .mp-link:hover{color:var(--cobalt-dark);text-decoration:underline;text-underline-offset:4px}
+.pricing-note{
+  margin-top:34px;background:var(--sky-2);border:1px solid var(--line);border-radius:18px;
+  padding:24px 28px;color:var(--ink-2);font-size:.98rem;line-height:1.68;
+}
+.pricing-note strong{color:var(--ink)}
+
+/* ---------- REJNOX: značka, služby, produkty ---------- */
+.services{background:var(--white);border-block:1px solid var(--line)}
+.service-list{display:grid;grid-template-columns:1fr 1fr;gap:0 64px}
+.service{
+  display:grid;grid-template-columns:64px 1fr;gap:22px;padding:34px 0;
+  border-top:1px solid var(--line);align-items:start;
+}
+.service .s-ico{
+  width:64px;height:64px;border-radius:18px;background:var(--sky);color:var(--cobalt);
+  display:grid;place-items:center;
+}
+.service:nth-child(2) .s-ico{background:#ffe9dd;color:var(--orange-dark)}
+.service:nth-child(3) .s-ico{background:#e3f5ec;color:var(--green-ok)}
+.service:nth-child(4) .s-ico{background:var(--navy);color:#ffb38f}
+.service h3{font-size:1.38rem;margin-bottom:9px}
+.service p{color:var(--ink-2);font-size:1rem;max-width:30em}
+.service .s-meta{
+  margin-top:16px;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;
+  font-weight:800;font-size:.95rem;
+}
+.service .s-price{color:var(--cobalt-dark)}
+.service .s-link{color:var(--orange-dark);text-decoration:none;display:inline-flex;gap:7px;align-items:center;min-height:44px}
+.service .s-link:hover{text-decoration:underline;text-underline-offset:4px}
+.products{background:var(--sky-2);border-bottom:1px solid var(--line)}
+.prod-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;align-items:stretch}
+.prod{
+  background:var(--white);border:1px solid var(--line);border-radius:26px;overflow:hidden;
+  display:flex;flex-direction:column;
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.prod:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.prod-visual{min-height:158px;padding:24px;position:relative;overflow:hidden}
+.prod-visual.lehoty{background:#101828;color:#fff}
+.prod-visual.asistent{background:#fff1e8;color:var(--ink)}
+.prod-visual .pv-tag{
+  display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  padding:5px 11px;border-radius:99px;background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.3);margin-bottom:16px;
+}
+.prod-visual.asistent .pv-tag{background:#fff;border-color:#ffd9c2;color:#b23c0e}
+.pv-rows{display:grid;gap:9px;position:relative;z-index:1}
+.pv-row{
+  display:flex;justify-content:space-between;gap:14px;align-items:center;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);
+  border-radius:12px;padding:10px 14px;font-size:.9rem;font-weight:700;
+}
+.pv-row b{white-space:nowrap}
+.pv-row .ok{color:#4ade80}
+.pv-row .warn{color:#ffb38f}
+.prod-visual.asistent .pv-row{background:#fff;border-color:#ffe0cd;color:var(--ink-2)}
+.prod-visual.asistent .pv-row b{color:var(--orange-dark)}
+.prod-body{padding:30px;display:flex;flex-direction:column;flex:1}
+.prod-body h3{font-size:1.5rem}
+.prod-body .prod-url{color:var(--cobalt);font-weight:800;font-size:.93rem;margin-top:5px}
+.prod-body>p{color:var(--ink-2);margin-top:13px;font-size:.99rem}
+.prod-body ul{list-style:none;margin:20px 0 26px;padding:0;display:grid;gap:9px}
+.prod-body li{display:flex;gap:10px;color:var(--ink-2);font-size:.96rem;align-items:flex-start}
+.prod-body li svg{flex:none;margin-top:3px;color:var(--green-ok)}
+.prod-link{
+  margin-top:auto;display:inline-flex;align-items:center;gap:8px;min-height:44px;
+  font-weight:800;color:var(--cobalt);text-decoration:none;
+}
+.prod-link:hover{color:var(--cobalt-dark);text-decoration:underline;text-underline-offset:4px}
+.brand-note{
+  margin-top:44px;background:var(--navy);color:#dbe6fb;border-radius:var(--radius);
+  padding:30px 34px;display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;
+  box-shadow:var(--shadow);
+}
+.brand-note .bn-mark{width:66px;height:66px;flex:none;display:block}
+.brand-note .bn-mark svg{
+  width:100%;height:100%;display:block;
+  filter:drop-shadow(0 14px 22px rgba(26,82,216,.45));
+}
+.brand-note h3{color:#fff;font-size:1.35rem;margin-bottom:7px}
+.brand-note p{max-width:52em;font-size:.99rem;line-height:1.66}
+@media (max-width:820px){
+  .prod-grid{grid-template-columns:1fr}
+  .prod{max-width:560px}
+}
+@media (max-width:820px){
+  .service-list{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .service{grid-template-columns:1fr;gap:16px;padding:28px 0}
+  .brand-note{grid-template-columns:1fr;padding:28px 26px;gap:18px}
+  .prod-body{padding:26px}
+}
+</style>
+<style>
+.privacy-page{padding:56px 0 84px}
+.privacy-page .sec-head h1{font-size:clamp(2rem,3.8vw,2.9rem)}
+.back-link{display:inline-flex;align-items:center;gap:8px;margin-bottom:34px;font-weight:800;color:var(--cobalt-dark);text-decoration:none}
+.back-link:hover{color:var(--cobalt)}
+.privacy{background:transparent;border-top:0}
+</style>
+</head>
+<body>
+<header id="site-header">
+  <div class="wrap">
+    <div class="nav">
+      <a class="wordmark" href="/" aria-label="REJNOX – hlavná stránka">
+        <span class="mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" role="img" aria-hidden="true">
+            <defs>
+              <linearGradient id="rejnox-g1" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#2b63e7"/>
+                <stop offset=".55" stop-color="#1a52d8"/>
+                <stop offset="1" stop-color="#081c4d"/>
+              </linearGradient>
+            </defs>
+            <rect width="48" height="48" rx="14" fill="url(#rejnox-g1)"/>
+            <path d="M15 36V12h9.5a6 6 0 0 1 0 12H15" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path class="leg" d="M23 24 34 36" fill="none" stroke="#ff6a2b" stroke-width="6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="wm-text"><b>REJNO<span class="wm-x">X</span></b><span class="wm-sub">rejnox.sk</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Hlavná navigácia">
+        <a href="/#dovera">Naša práca</a>
+        <a href="/#sluzby">Služby</a>
+        <a href="/#produkty">Produkty</a>
+        <a href="/#cennik">Cenník webov</a>
+        <a href="/#postup">Postup</a>
+        <a href="/#otazky">Otázky</a>
+      </nav>
+      <a class="btn btn-orange btn-cta" href="/#zaujem">Chcem ponuku</a>
+    </div>
+  </div>
+</header>
+<main class="privacy-page">
+  <div class="wrap">
+    <a class="back-link" href="/"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Späť na hlavnú stránku</a>
+  </div>
+<section class="privacy" id="ochrana-udajov" aria-labelledby="ochrana-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-tag">Ochrana osobných údajov</p>
+        <h1 id="ochrana-h">Ako pracujeme s údajmi z formulára</h1>
+        <p class="lead">Stručne a pravdivo: čo formulár zbiera, na čo údaje používame a aké máte práva.</p>
+      </div>
+      <div class="privacy-grid">
+        <article class="privacy-card">
+          <h3>Aké údaje formulár zbiera</h3>
+          <p>Meno, firmu alebo živnosť, kontakt (e-mail alebo telefón), mesto alebo obec, typ firmy, informáciu o súčasnom webe, zvolený balík a správu, ktorú nám napíšete.</p>
+        </article>
+        <article class="privacy-card">
+          <h3>Na čo ich používame</h3>
+          <p>Len na vybavenie vášho dopytu a prípravu ponuky. Dopyt sa z formulára odošle cez Cloudflare na adresu <a href="mailto:support@rejnox.sk">support@rejnox.sk</a>.</p>
+        </article>
+        <article class="privacy-card">
+          <h3>Ako dlho ich uchovávame</h3>
+          <p>Len po dobu potrebnú na vybavenie dopytu a prípadnú spoluprácu. Údaje nepredávame tretím stranám.</p>
+        </article>
+        <article class="privacy-card">
+          <h3>Vaše práva</h3>
+          <p>Máte právo na prístup k svojim údajom, ich opravu a vymazanie a právo namietať proti ich spracovaniu. Stačí napísať na <a href="mailto:support@rejnox.sk">support@rejnox.sk</a>.</p>
+        </article>
+        <article class="privacy-card">
+          <h3>Cookies a analytika</h3>
+          <p>Tento web nepoužíva analytiku ani cookies tretích strán, preto nepotrebuje cookie banner. Načítava len písma Google Fonts, pri ktorých sa váš prehliadač spája so servermi Google.</p>
+        </article>
+        <article class="privacy-card">
+          <h3>Kontakt</h3>
+          <p>Otázky k ochrane osobných údajov aj k dopytu nám pošlite na <a href="mailto:support@rejnox.sk">support@rejnox.sk</a>.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="wordmark" href="/" aria-label="REJNOX – späť hore">
+          <span class="mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <defs>
+                <linearGradient id="rejnox-g2" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stop-color="#2b63e7"/>
+                  <stop offset=".55" stop-color="#1a52d8"/>
+                  <stop offset="1" stop-color="#081c4d"/>
+                </linearGradient>
+              </defs>
+              <rect width="48" height="48" rx="14" fill="url(#rejnox-g2)"/>
+              <path d="M15 36V12h9.5a6 6 0 0 1 0 12H15" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path class="leg" d="M23 24 34 36" fill="none" stroke="#ff6a2b" stroke-width="6" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="wm-text"><b>REJNO<span class="wm-x">X</span></b><span class="wm-sub">rejnox.sk</span></span>
+        </a>
+        <p>Tvoríme weby pre firmy (od 390 €, pilot pre prvé 3 firmy 290 €), vyvíjame vlastnú aplikáciu Lehoty a pomáhame s dopytmi a recenziami.</p>
+        <p>Kontakt: <a class="foot-mail" href="mailto:support@rejnox.sk">support@rejnox.sk</a></p>
+      </div>
+      <nav class="foot-links" aria-label="Navigácia v pätičke">
+        <a href="/#dovera">Naša práca</a>
+        <a href="/#sluzby">Služby</a>
+        <a href="/#produkty">Vlastné produkty</a>
+        <a href="/#cennik">Cenník webov</a>
+        <a href="/#asistent">Dopytový asistent</a>
+        <a href="/#postup">Postup spolupráce</a>
+        <a href="/#kalkulacka">Kalkulačka</a>
+        <a href="/#otazky">Otázky</a>
+        <a href="/#zaujem">Predbežný záujem</a>
+        <a href="/ochrana-osobnych-udajov">Ochrana osobných údajov</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>REJNOX · rejnox.sk · východné Slovensko. Pilotná ponuka webov; ceny a rozsah potvrdíme pred začiatkom spolupráce.</span>
+      <span>Recenzie na Google píšu skutoční zákazníci firiem. <a href="/ochrana-osobnych-udajov" style="color:#e6edfb;font-weight:700">Ochrana osobných údajov</a></span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

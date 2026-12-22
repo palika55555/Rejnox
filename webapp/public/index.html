@@ -836,17 +836,6 @@ form .btn[disabled]{opacity:.65;cursor:wait;transform:none}
 .form-privacy a{color:var(--cobalt-dark);font-weight:800;text-underline-offset:3px}
 .form-privacy a:hover{color:var(--cobalt)}
 
-/* ---------- ochrana osobných údajov ---------- */
-.privacy{background:var(--sky-2);border-top:1px solid var(--line)}
-.privacy .sec-head{margin-bottom:44px}
-.privacy-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.privacy-card{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:28px 30px;box-shadow:var(--shadow-sm)}
-.privacy-card h3{font-size:1.22rem;margin-bottom:10px}
-.privacy-card p{color:var(--ink-2);font-size:.99rem;line-height:1.68}
-.privacy-card a{color:var(--cobalt-dark);font-weight:800;word-break:break-all;text-underline-offset:3px}
-.privacy-card a:hover{color:var(--cobalt)}
-@media (max-width:820px){.privacy-grid{grid-template-columns:1fr}}
-@media (max-width:640px){.privacy-card{padding:24px}}
 
 /* ---------- pätička ---------- */
 footer{background:var(--cobalt-deep);color:#a9bde0;padding:70px 0 calc(56px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
@@ -2081,7 +2070,7 @@ footer{
         <form id="interest-form" action="/api/dopyt" method="POST" novalidate>
           <h3>Formulár predbežného záujmu</h3>
           <p class="sub">Stačí pár údajov. Polia označené <span style="color:var(--orange-dark);font-weight:800">*</span> sú povinné.</p>
-          <p class="form-privacy">Údaje z formulára použijeme len na vybavenie dopytu a prípravu ponuky. Viac v časti <a href="#ochrana-udajov">Ochrana osobných údajov</a>.</p>
+          <p class="form-privacy">Údaje z formulára použijeme len na vybavenie dopytu a prípravu ponuky. Viac na stránke <a href="/ochrana-osobnych-udajov">Ochrana osobných údajov</a>.</p>
           <p class="form-error" id="form-error" role="alert" hidden>Dopyt sa nepodarilo odoslať. Skúste to prosím znova, alebo nám napíšte na <a href="mailto:support@rejnox.sk">support@rejnox.sk</a>.</p>
           <div class="fields">
             <div class="field">
@@ -2183,42 +2172,6 @@ footer{
     </div>
   </section>
 
-  <!-- OCHRANA OSOBNÝCH ÚDAJOV -->
-  <section class="privacy" id="ochrana-udajov" aria-labelledby="ochrana-h">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <p class="sec-tag">Ochrana osobných údajov</p>
-        <h2 id="ochrana-h">Ako pracujeme s údajmi z formulára</h2>
-        <p class="lead">Stručne a pravdivo: čo formulár zbiera, na čo údaje používame a aké máte práva.</p>
-      </div>
-      <div class="privacy-grid">
-        <article class="privacy-card reveal">
-          <h3>Aké údaje formulár zbiera</h3>
-          <p>Meno, firmu alebo živnosť, kontakt (e-mail alebo telefón), mesto alebo obec, typ firmy, informáciu o súčasnom webe, zvolený balík a správu, ktorú nám napíšete.</p>
-        </article>
-        <article class="privacy-card reveal d1">
-          <h3>Na čo ich používame</h3>
-          <p>Len na vybavenie vášho dopytu a prípravu ponuky. Dopyt sa z formulára odošle cez Cloudflare na adresu <a href="mailto:support@rejnox.sk">support@rejnox.sk</a>.</p>
-        </article>
-        <article class="privacy-card reveal">
-          <h3>Ako dlho ich uchovávame</h3>
-          <p>Len po dobu potrebnú na vybavenie dopytu a prípadnú spoluprácu. Údaje nepredávame tretím stranám.</p>
-        </article>
-        <article class="privacy-card reveal d1">
-          <h3>Vaše práva</h3>
-          <p>Máte právo na prístup k svojim údajom, ich opravu a vymazanie a právo namietať proti ich spracovaniu. Stačí napísať na <a href="mailto:support@rejnox.sk">support@rejnox.sk</a>.</p>
-        </article>
-        <article class="privacy-card reveal">
-          <h3>Cookies a analytika</h3>
-          <p>Tento web nepoužíva analytiku ani cookies tretích strán, preto nepotrebuje cookie banner. Načítava len písma Google Fonts, pri ktorých sa váš prehliadač spája so servermi Google.</p>
-        </article>
-        <article class="privacy-card reveal d1">
-          <h3>Kontakt</h3>
-          <p>Otázky k ochrane osobných údajov aj k dopytu nám pošlite na <a href="mailto:support@rejnox.sk">support@rejnox.sk</a>.</p>
-        </article>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer>
@@ -2255,12 +2208,12 @@ footer{
         <a href="#kalkulacka">Kalkulačka</a>
         <a href="#otazky">Otázky</a>
         <a href="#zaujem">Predbežný záujem</a>
-        <a href="#ochrana-udajov">Ochrana osobných údajov</a>
+        <a href="/ochrana-osobnych-udajov">Ochrana osobných údajov</a>
       </nav>
     </div>
     <div class="foot-bottom">
       <span>REJNOX · rejnox.sk · východné Slovensko. Pilotná ponuka webov; ceny a rozsah potvrdíme pred začiatkom spolupráce.</span>
-      <span>Recenzie na Google píšu skutoční zákazníci firiem. <a href="#ochrana-udajov" style="color:#e6edfb;font-weight:700">Ochrana osobných údajov</a></span>
+      <span>Recenzie na Google píšu skutoční zákazníci firiem. <a href="/ochrana-osobnych-udajov" style="color:#e6edfb;font-weight:700">Ochrana osobných údajov</a></span>
     </div>
   </div>
 </footer>

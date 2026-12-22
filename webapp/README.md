@@ -5,6 +5,8 @@ Lehoty a nastavenie dopytov a recenzií (Dopytový asistent verzia 1).
 
 - `public/index.html` — celý web v jednom self-contained HTML súbore
   (export artifactu `weby-a-digitalne-sluzby-pre-firmy`).
+- `public/ochrana-osobnych-udajov.html` — samostatná podstránka
+  ochrany osobných údajov (/ochrana-osobnych-udajov).
 - `public/404.html`, `public/robots.txt`, `public/sitemap.xml`,
   `public/og.svg` — chybová stránka, SEO súbory a OG obrázok.
 - `src/index.js` — Worker: `POST /api/dopyt` odošle dopyt z formulára
