@@ -13,6 +13,7 @@ const FIELDS = [
   "Zvolený balík",
   "Pilotná cena",
   "Dopytový asistent",
+  "Vernostná karta",
   "Odhad z kalkulačky",
   "Správa",
   "Zhrnutie dopytu",
