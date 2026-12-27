@@ -805,6 +805,10 @@ details .a{padding:0 26px 26px;color:var(--ink-2);max-width:46em;line-height:1.7
 
 
 /* CTA vernostnej karty predvyberie záujem vo formulári */
+if(new URLSearchParams(location.search).get('zaujem') === 'vernostna-karta'){
+  var sel0 = document.getElementById('f-vernostna');
+  if(sel0 && !sel0.value) sel0.value = 'Áno, len vernostnú kartu';
+}
 document.querySelectorAll('[data-loyalty]').forEach(function(btn){
   btn.addEventListener('click', function(){
     var sel = document.getElementById('f-vernostna');
@@ -1378,6 +1382,7 @@ footer{
         <a href="#sluzby">Služby</a>
         <a href="#produkty">Produkty</a>
         <a href="#cennik">Cenník webov</a>
+        <a href="/vernostna-karta">Vernostná karta</a>
         <a href="#postup">Postup</a>
         <a href="#otazky">Otázky</a>
       </nav>
@@ -1393,7 +1398,7 @@ footer{
       <a href="#sluzby">Služby <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
       <a href="#produkty">Produkty <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
       <a href="#cennik">Cenník webov <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
-      <a href="#vernostna-karta">Vernostná karta <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+      <a href="/vernostna-karta">Vernostná karta <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
       <a href="#postup">Postup <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
       <a href="#otazky">Otázky <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
       <a class="btn btn-orange" href="#zaujem">Chcem ponuku</a>
@@ -1947,6 +1952,7 @@ footer{
           <button class="btn btn-orange" type="button" data-loyalty>Chcem vernostnú kartu
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </button>
+          <a class="btn btn-ghost" href="/vernostna-karta">Viac o vernostnej karte</a>
         </div>
         <p class="loyalty-note"><strong>Úprimne:</strong> vernostnú kartu práve spúšťame v pilote, takže ešte nemáme klientov ani výsledky, ktorými by sme sa chválili. Prvé 3 prevádzky dostanú nastavenie a prvý mesiac zdarma výmenou za spätnú väzbu — presný termín spustenia si potvrdíme pred začiatkom.</p>
       </div>
@@ -2339,6 +2345,7 @@ footer{
         <a href="#produkty">Vlastné produkty</a>
         <a href="#cennik">Cenník webov</a>
         <a href="#asistent">Dopytový asistent</a>
+        <a href="/vernostna-karta">Vernostná karta</a>
         <a href="#postup">Postup spolupráce</a>
         <a href="#kalkulacka">Kalkulačka</a>
         <a href="#otazky">Otázky</a>
