@@ -494,6 +494,31 @@ section{padding:96px 0}
 .back-link{display:inline-flex;align-items:center;gap:8px;margin-bottom:34px;font-weight:800;color:var(--cobalt-dark);text-decoration:none}
 .back-link:hover{color:var(--cobalt)}
 .privacy{background:transparent;border-top:0}
+/* ---------- hlavička na mobile (rovnaká ako na hlavnej stránke) ---------- */
+@media (max-width:640px){
+  header{padding-top:10px}
+  .nav{gap:12px;padding:8px 8px 8px 10px;border-radius:19px}
+  .wordmark{gap:10px}
+  .wordmark .mark{width:42px;height:42px}
+  .wordmark b{font-size:1.08rem}
+  .wordmark .wm-sub{font-size:.68rem;letter-spacing:.18em}
+  .nav .btn-cta{min-height:44px;padding:10px 17px;font-size:.93rem}
+  .menu-btn{width:44px;height:44px;border-radius:14px}
+}
+@media (max-width:420px){
+  .nav{gap:7px;padding:8px 8px 8px 9px}
+  .wordmark{gap:8px}
+  .wordmark .mark{width:38px;height:38px}
+  .wordmark b{font-size:.97rem}
+  .wordmark .wm-sub{font-size:.62rem;letter-spacing:.14em}
+  .nav .btn-cta{min-height:42px;padding:9px 12px;font-size:.86rem}
+  .menu-btn{width:42px;height:42px}
+}
+/* najmenšie displeje: tlačidlo ostáva v rozbaľovacom menu */
+@media (max-width:355px){
+  .nav .btn-cta{display:none}
+  .menu-btn{margin-left:auto}
+}
 </style>
 </head>
 <body>
@@ -515,7 +540,19 @@ section{padding:96px 0}
         <a href="/#otazky">Otázky</a>
       </nav>
       <a class="btn btn-orange btn-cta" href="/#zaujem">Chcem ponuku</a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Otvoriť menu">
+        <span></span><span></span><span></span>
+      </button>
     </div>
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Mobilná navigácia" hidden>
+      <a href="/#dovera">Naša práca <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+      <a href="/#sluzby">Služby <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+      <a href="/#produkty">Produkty <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+      <a href="/#cennik">Cenník webov <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+      <a href="/#postup">Postup <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+      <a href="/#otazky">Otázky <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+      <a class="btn btn-orange" href="/#zaujem">Chcem ponuku</a>
+    </nav>
   </div>
 </header>
 <main class="privacy-page">
@@ -590,5 +627,33 @@ section{padding:96px 0}
     </div>
   </div>
 </footer>
+<script>
+(function(){
+  var header = document.getElementById('site-header');
+  var btn = document.getElementById('menu-btn');
+  var menu = document.getElementById('mobile-menu');
+  if(!header || !btn || !menu) return;
+
+  function menuOpen(){ return btn.getAttribute('aria-expanded') === 'true'; }
+  function setMenu(open){
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'Zavrieť menu' : 'Otvoriť menu');
+    menu.hidden = !open;
+  }
+  btn.addEventListener('click', function(){ setMenu(!menuOpen()); });
+  menu.addEventListener('click', function(e){
+    if(e.target.closest('a')) setMenu(false);
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && menuOpen()){ setMenu(false); btn.focus(); }
+  });
+  document.addEventListener('click', function(e){
+    if(menuOpen() && !header.contains(e.target)) setMenu(false);
+  });
+  window.addEventListener('resize', function(){
+    if(window.innerWidth > 980 && menuOpen()) setMenu(false);
+  });
+})();
+</script>
 </body>
 </html>
